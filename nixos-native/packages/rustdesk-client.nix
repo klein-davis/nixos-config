@@ -172,7 +172,7 @@ in {
   systemd.services.rustdesk = {
     description = "RustDesk service (uinput input and the user's server)";
     wantedBy = [ "multi-user.target" ];
-    after = [ "network-online.target" "systemd-logind.service" ];
+    after = [ "systemd-logind.service" ];
     path = [ "/run/wrappers" pkgs.coreutils pkgs.procps pkgs.gawk pkgs.findutils pkgs.gnugrep pkgs.systemd ];
     serviceConfig = {
       ExecStart = "${rustdesk}/bin/rustdesk --service";

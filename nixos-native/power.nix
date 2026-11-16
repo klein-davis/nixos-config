@@ -14,7 +14,7 @@
   hardware.fw-fanctrl = {
     enable = myOptions.power.mobile && (host == "framework1");
     disableBatteryTempCheck = false;
-    config = {
+    settings = {
       defaultStrategy = "custom";
       strategies = {
         "custom" = {

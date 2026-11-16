@@ -1,10 +1,18 @@
 #!/usr/bin/bash
 
-# Usage: commit.sh [--allow-mixed]
+# Usage: commit.sh [--allow-mixed] [--no-check]
 # Refuses to commit flake.lock together with files other than flake.nix,
-# so input bumps and config edits land in separate commits.
+# so input bumps and config edits land in separate commits (--allow-mixed skips).
+# Refuses to commit if any flake output fails to evaluate (--no-check skips).
 allow_mixed=0
-[[ "$1" == "--allow-mixed" ]] && allow_mixed=1
+no_check=0
+for arg in "$@"; do
+  case "$arg" in
+    --allow-mixed) allow_mixed=1 ;;
+    --no-check) no_check=1 ;;
+    *) echo "Unknown option: $arg" >&2; exit 2 ;;
+  esac
+done
 
 # Check for uncommitted changes (both staged and unstaged)
 git diff --quiet --exit-code HEAD > /dev/null 2>&1
@@ -38,6 +46,15 @@ fi
 
 # Stage all unstaged changes
 git add -A
+
+# Evaluate every output (all hosts, all systems) after staging: nix only sees git-tracked files
+if (( ! no_check )); then
+  echo "Evaluating all flake outputs (skip with --no-check)..."
+  if ! nix flake check --no-build --all-systems --keep-going "$(git rev-parse --show-toplevel)"; then
+    echo "Refusing to commit: flake evaluation failed (see above). Fix it, or rerun with --no-check." >&2
+    exit 1
+  fi
+fi
 
 # Check for uncommitted changes
 git diff --cached --name-only > /dev/null 2>&1

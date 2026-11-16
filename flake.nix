@@ -156,15 +156,6 @@
           enable-auto-login = true;
           # system = "armv7l-linux"; # For 3B and older
         };
-        pi = {
-          system = "aarch64-linux";
-          # system = "armv7l-linux"; # For 3B and older
-        };
-	      desktop2 = {
-          # enable-nvidia-gpu = true;
-          # enable-rgb-lights = true;
-          hostname = "DESKTOP-2";
-        };
         default = {
           # config-name = "default";
           username = "nixuser";
@@ -263,24 +254,6 @@
             inherit self inputs; 
           };
         };
-        pi = nixpkgs.lib.nixosSystem {
-          system = (mergeAttrs myCOptions.default myCOptions.pi).system;
-          modules = [(import ./hosts/pi)];
-          specialArgs = { host="pi"; 
-            myOptions = mergeAttrs myCOptions.default myCOptions.pi;
-            pkgsBundle = pkgsBundle (mergeAttrs myCOptions.default myCOptions.pi).system;
-            inherit self inputs; 
-          };
-        };
-	      desktop2 = nixpkgs.lib.nixosSystem {
-          system = (mergeAttrs myCOptions.default myCOptions.desktop2).system;
-          modules = [(import ./hosts/desktop2)];
-          specialArgs = { host="desktop2";
-            myOptions = mergeAttrs myCOptions.default myCOptions.desktop2;
-            pkgsBundle = pkgsBundle (mergeAttrs myCOptions.default myCOptions.desktop2).system;
-            inherit self inputs; 
-          };
-	};
       };
     };
 }
