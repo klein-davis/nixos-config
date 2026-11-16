@@ -433,15 +433,6 @@ in
         match = { class = ".*" },
         sync_fullscreen = false,
       })
-
-      -- RustDesk's connection-manager window pops up on the host at the start of
-      -- every session and would otherwise tile and shrink whatever is focused.
-      -- Anchored title: the viewer's windows are titled "rustdesk" or after the peer.
-      hl.window_rule({
-        name = "rustdesk-cm-floating",
-        match = { class = "^rustdesk$", title = "^RustDesk$" },
-        float = true,
-      })
     '';
   };
 }

@@ -1,5 +1,11 @@
 #!/usr/bin/bash
 
+# Usage: commit.sh [--allow-mixed]
+# Refuses to commit flake.lock together with files other than flake.nix,
+# so input bumps and config edits land in separate commits.
+allow_mixed=0
+[[ "$1" == "--allow-mixed" ]] && allow_mixed=1
+
 # Check for uncommitted changes (both staged and unstaged)
 git diff --quiet --exit-code HEAD > /dev/null 2>&1
 
@@ -7,6 +13,18 @@ git diff --quiet --exit-code HEAD > /dev/null 2>&1
 if [ $? -eq 0 ]; then
   echo "No changes detected. Skipping commit."
   exit 0
+fi
+
+# Everything `git add -A` below would commit: tracked changes + untracked files
+all_changed=$( { git diff --name-only HEAD; git ls-files --others --exclude-standard; } | sort -u )
+if grep -qx 'flake.lock' <<<"$all_changed" && (( ! allow_mixed )); then
+  others=$(grep -vx -e 'flake.lock' -e 'flake.nix' <<<"$all_changed")
+  if [[ -n "$others" ]]; then
+    echo "Refusing to commit: flake.lock changed together with other files:" >&2
+    echo "$others" >&2
+    echo "Commit flake.lock (and flake.nix) separately, or rerun with --allow-mixed." >&2
+    exit 1
+  fi
 fi
 
 # Get a list of changed files

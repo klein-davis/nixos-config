@@ -38,7 +38,8 @@
     kicad                                 # Electronics design (EDA) suite
     libreoffice                           # Office productivity suite
     linux-wifi-hotspot                    # GUI hotspot creator
-    localsend                             # Cross-platform AirDrop alternative
+    # nixpkgs build drops libz from the binary RPATH; drop override once upstream fixes it
+    (localsend.overrideAttrs (o: { buildInputs = o.buildInputs ++ [ zlib ]; }))  # Cross-platform AirDrop alternative
     mission-center                        # CPU/Mem/Disk/Network/GPU monitor
     mission-planner                       # ArduPilot ground station
     # FIXME: fails to build with Qt 6.12; re-enable once nixpkgs#576411 reaches nixos-unstable
@@ -46,6 +47,7 @@
     nemo                                  # file manager
     nwg-look                              # GTK Config editor
     obsidian                              # Notetaking software
+    onlyoffice-desktopeditors             # OnlyOffice office suite
     # orca-slicer                           # 3D Printer Slicer
     openscad
     packet
@@ -127,6 +129,7 @@
     pamixer                               # Pulseaudio CLI mixer
     playerctl                             # controller for media players
     poweralertd                           # UPower-based battery alerts
+    pr-tracker                            # Nixpkgs PR channel tracker
     qlcplus                               # Open Source DMX Controller
     qrencode                              # QR code generator
     ripgrep                               # grep replacement
