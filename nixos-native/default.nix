@@ -21,6 +21,5 @@
 
     ++ (if host == "desktop" then [(import ./jellyfin.nix)] else [])     # Media server
     ++ (if host == "desktop" then [(import ./cloudflared.nix)] else [])  # Cloudflare tunnel
-    ++ (if host == "desktop" then [(import ./onlyoffice.nix)] else [])   # OnlyOffice desktop editors + DocumentServer
     ++ (if host == "desktop" then [(import ./rustdesk.nix)] else []);    # RustDesk server
 }

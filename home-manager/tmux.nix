@@ -5,6 +5,7 @@
     prefix = "C-f";
     mouse = true;
     historyLimit = 10000;
+    focusEvents = true;
 
     plugins = with pkgs.tmuxPlugins; [
       {

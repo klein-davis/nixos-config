@@ -23,6 +23,7 @@
     pvetui    
 
     # Desktop apps
+    arduino-cli                           # Arduino command-line tool
     arduino-ide                           # Arduino IDE
     bitwarden-desktop                     # Bitwarden desktop app
     pkgsBundle.pkgs-old.chromium          # Chromium Web Browser

@@ -10,6 +10,18 @@ in
   imports = [ inputs.ha-linux-agent.homeManagerModules.default ];
 
   config = {
+    # Start inside the Hyprland session, not on default.target: otherwise the
+    # agent starts before Hyprland imports HYPRLAND_INSTANCE_SIGNATURE, and
+    # every hyprctl call (screen switch) fails. PartOf restarts it with the new
+    # signature when Hyprland restarts.
+    systemd.user.services.ha-linux-agent = {
+      Unit = {
+        After = [ "hyprland-session.target" ];
+        PartOf = [ "hyprland-session.target" ];
+      };
+      Install.WantedBy = pkgs.lib.mkForce [ "hyprland-session.target" ];
+    };
+
     services.ha-linux-agent = {
       enable = true;
 
