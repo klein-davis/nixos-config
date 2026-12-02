@@ -27,6 +27,7 @@
     arduino-ide                           # Arduino IDE
     bitwarden-desktop                     # Bitwarden desktop app
     pkgsBundle.pkgs-old.chromium          # Chromium Web Browser
+    collabora-desktop                     # Collabora Office desktop app
     easyeffects                           # Audio effects for PipeWire
     en-croissant                          # Chess GUI/toolkit
     pkgsBundle.pkgs-stable.freecad        # 3D CAD modeler (unstable fails to build ifcopenshell/boost)
@@ -46,6 +47,7 @@
     # FIXME: fails to build with Qt 6.12; re-enable once nixpkgs#576411 reaches nixos-unstable
     # musescore                             # Music notation software
     nemo                                  # file manager
+    nextcloud-client                      # Nextcloud file sync client
     nwg-look                              # GTK Config editor
     obsidian                              # Notetaking software
     onlyoffice-desktopeditors             # OnlyOffice office suite
