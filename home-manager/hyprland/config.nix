@@ -185,6 +185,7 @@ in
                 "hash dbus-update-activation-environment 2>/dev/null &"
                 "dbus-update-activation-environment --systemd &"
                 "nm-applet &"
+                "tailscale systray &"
                 "hyprsunset --identity &"
                 "noctalia &"
                 "poweralertd &"

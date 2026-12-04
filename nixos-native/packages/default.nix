@@ -18,10 +18,6 @@
   services.udev.packages = with pkgs; [ arduino ];
 
   environment.systemPackages = with pkgs; [
-    # Test
-    pv
-    pvetui    
-
     # Desktop apps
     arduino-cli                           # Arduino command-line tool
     arduino-ide                           # Arduino IDE
@@ -70,6 +66,7 @@
     # CLI utils
     inputs.alejandra.defaultPackage.${myOptions.system}  # Nix code formatter
     alsa-utils                            # ALSA sound utilities
+    aria2                                 # Multi-connection/torrent downloader
     bitwise                               # cli tool for bit / hex manipulation
     bleachbit                             # cache cleaner
     bluetuith                             # TUI for bluetooth connections
@@ -102,11 +99,13 @@
     git                                   # Version Controll
     git-lfs                               # Git extension for large files
     glib                                  # Core GLib C library
+    graphviz                              # Graph layout/rendering (dot), used by plantuml
     gtrash                                # rm replacement, put deleted files in system trash
     gtt                                   # google translate TUI
     hexdump                               # Hex viewer (util-linux)
     imv                                   # Image Viewer
     iperf3                                # Client to Client bandwidth tester
+    jdk                                   # Java Development Kit (OpenJDK)
     jq jqp                                # JSON Tools
     killall                               # Kill processes by name (psmisc)
     lavat                                 # Lava lamp simulation in the terminal
@@ -130,6 +129,7 @@
     osc                                   # Remote clipboard
     p7zip                                 # Command line 7-Zip archiver
     pamixer                               # Pulseaudio CLI mixer
+    plantuml                              # Text-to-UML diagram generator
     playerctl                             # controller for media players
     poweralertd                           # UPower-based battery alerts
     pr-tracker                            # Nixpkgs PR channel tracker
