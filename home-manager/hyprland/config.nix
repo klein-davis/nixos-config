@@ -333,6 +333,7 @@ in
           (execBindOpts "SUPER + Z" "${dpmsWakeScript}/bin/hypr-dpms-wake toggle superz" { locked = true; })
           (execBindOpts "SUPER + ALT + Z" "${fixLowResScript}/bin/hypr-fix-low-res" { locked = true; })
           (execBindOpts "SUPER + SHIFT + Z" "openrgb --mode off" { locked = true; })
+          (execBindOpts "SUPER + SHIFT + Z" "${dpmsWakeScript}/bin/hypr-dpms-wake on supershiftz" { locked = true; })
         ];
     };
 
