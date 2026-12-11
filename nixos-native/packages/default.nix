@@ -1,4 +1,4 @@
-{ inputs, myOptions, pkgs, pkgsBundle, ... }: {
+{ inputs, lib, myOptions, pkgs, pkgsBundle, ... }: {
 
   imports = []
     ++ [(import ./blender.nix)]                     # 3D modeling/animation suite
@@ -37,7 +37,11 @@
     libreoffice                           # Office productivity suite
     linux-wifi-hotspot                    # GUI hotspot creator
     # nixpkgs build drops libz from the binary RPATH; drop override once upstream fixes it
-    (localsend.overrideAttrs (o: { buildInputs = o.buildInputs ++ [ zlib ]; }))  # Cross-platform AirDrop alternative
+    (localsend.overrideAttrs (o: {        # Cross-platform AirDrop alternative
+      postFixup = (o.postFixup or "") + ''
+        patchelf --add-rpath ${lib.makeLibraryPath [ zlib ]} $out/app/localsend/localsend_app
+      '';
+    }))
     mission-center                        # CPU/Mem/Disk/Network/GPU monitor
     mission-planner                       # ArduPilot ground station
     # FIXME: fails to build with Qt 6.12; re-enable once nixpkgs#576411 reaches nixos-unstable

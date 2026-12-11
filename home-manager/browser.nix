@@ -83,7 +83,17 @@
           "privacy.trackingprotection.enabled" = true;
           "privacy.trackingprotection.socialtracking.enabled" = true;
           "app.normandy.enabled" = false;
+
+          # Load userChrome.css (below)
+          "toolkit.legacyUserProfileCustomizations.stylesheets" = true;
         };
+
+        # Delay the toolbar reveal when hovering the top edge in fullscreen
+        userChrome = ''
+          :root[inFullscreen] #navigator-toolbox:not([fullscreenShouldAnimate]) {
+            transition: margin-top 0s linear 0.5s !important;
+          }
+        '';
 
         # bookmarks = [ ];
 
